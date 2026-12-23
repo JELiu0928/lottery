@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>大樂透產票工具</title>
+<link rel="stylesheet" href="dist/ticket.css">
+</head>
+<body>
+<main class="ticketArea">
+  <h1 class="title">大樂透產票工具</h1>
+  <p class="desc">填好人數按「產生票券」。開獎號碼和中獎名單只顯示在這一頁，列印出來的票不會印獎項。</p>
+
+  <form class="settingBox" novalidate>
+    <div class="fieldList">
+      <label class="fieldItem">
+        <span class="label">號碼範圍</span>
+        <span class="inputBox">1～<input name="maxNumber" type="number" inputmode="numeric" min="10" max="49" value="39" required></span>
+      </label>
+      <label class="fieldItem">
+        <span class="label">總張數（出席人數）</span>
+        <span class="inputBox"><input name="total" type="number" inputmode="numeric" min="1" max="999" value="40" required>張</span>
+      </label>
+      <label class="fieldItem">
+        <span class="label">三獎（中 5 個）</span>
+        <span class="inputBox"><input name="prize3" type="number" inputmode="numeric" min="0" value="2" required>位</span>
+      </label>
+      <label class="fieldItem">
+        <span class="label">四獎（中 4 個）</span>
+        <span class="inputBox"><input name="prize4" type="number" inputmode="numeric" min="0" value="4" required>位</span>
+      </label>
+      <label class="fieldItem">
+        <span class="label">五獎（中 3 個）</span>
+        <span class="inputBox"><input name="prize5" type="number" inputmode="numeric" min="0" value="6" required>位</span>
+      </label>
+      <label class="fieldItem isWide">
+        <span class="label">開獎號碼（選填）</span>
+        <span class="inputBox"><input name="fixed" type="text" placeholder="留空由電腦選，例如 3 8 15 22 31"></span>
+      </label>
+    </div>
+    <p class="summary" aria-live="polite"></p>
+    <p class="error" role="alert"></p>
+    <button class="btn" type="submit">產生票券</button>
+  </form>
+
+  <section class="resultBox" hidden>
+    <h2 class="subTitle">開獎號碼<small>（動畫照這個順序開）</small></h2>
+    <ol class="drawList"></ol>
+
+    <h2 class="subTitle">驗算</h2>
+    <table class="checkTable">
+      <thead>
+        <tr><th>獎項</th><th>設定</th><th>實際</th><th>結果</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <div class="actionBox">
+      <button class="btn applyBtn" type="button">套用到開獎動畫</button>
+      <button class="btn isLine csvBtn" type="button">下載 Excel</button>
+      <button class="btn isLine printBtn" type="button">列印票券</button>
+    </div>
+    <p class="actionNote" aria-live="polite"></p>
+
+    <div class="listHead">
+      <h2 class="subTitle">票券清單</h2>
+      <label class="winOnly"><input type="checkbox">只看中獎</label>
+    </div>
+    <table class="ticketTable">
+      <thead>
+        <tr><th>流水號</th><th>號碼</th><th>中幾個</th><th>獎項</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <ol class="printList"></ol>
+
+  <dialog class="confirmBox" aria-labelledby="confirmTitle">
+    <h2 id="confirmTitle">要重新產生嗎？</h2>
+    <p>開獎號碼和所有票券都會換掉。已經印出去的票就不能用了。</p>
+    <form class="btnBox" method="dialog">
+      <button class="btn isLine" value="cancel" autofocus>取消</button>
+      <button class="btn" value="ok">重新產生</button>
+    </form>
+  </dialog>
+</main>
+<script src="dist/ticket.js"></script>
+</body>
+</html>

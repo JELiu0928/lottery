@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>尾牙大樂透</title>
+<link rel="stylesheet" href="dist/app.css">
+</head>
+<body>
+<main class="lotteryArea">
+  <canvas class="backdrop" aria-hidden="true"></canvas>
+  <canvas class="stage" aria-hidden="true"></canvas>
+  <h1 class="title"></h1>
+  <ol class="numberList" aria-label="已開出的號碼"></ol>
+  <p class="resultTitle">中獎號碼</p>
+  <p class="hint" aria-live="polite"></p>
+  <button class="drawBtn" type="button">抽獎</button>
+  <nav class="backdropBox" aria-label="背景顏色"></nav>
+  <div class="toolBox">
+    <button class="soundBtn" type="button"></button>
+    <button class="fullBtn" type="button">全螢幕</button>
+    <button class="resetBtn" type="button">重新開始</button>
+  </div>
+  <dialog class="resetBox" aria-labelledby="resetTitle">
+    <h2 id="resetTitle">要重新開始嗎？</h2>
+    <p>已開出的號碼會清掉，從第 1 顆重新抽。</p>
+    <form class="btnBox" method="dialog">
+      <button value="cancel" autofocus>取消</button>
+      <button class="confirm" value="reset">重新開始</button>
+    </form>
+  </dialog>
+</main>
+<script src="config.js"></script>
+<script src="dist/app.js"></script>
+</body>
+</html>

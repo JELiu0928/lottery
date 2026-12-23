@@ -1,0 +1,356 @@
+$mainColor: #c4252b;
+$ballColor: #ff8a12;
+$yellowColor: #ffd21f;
+$lightColor: #fff;
+$inkColor: #161616;
+
+@font-face {
+  font-family: 'Fredoka';
+  font-weight: 700;
+  src: url('../node_modules/@fontsource/fredoka/files/fredoka-latin-700-normal.woff2') format('woff2');
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+  color: $inkColor;
+  font-family: 'Huninn', 'Microsoft JhengHei', 'PingFang TC', sans-serif;
+  font-weight: 400;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+@keyframes numberPop {
+  from {
+    transform: scale(.3);
+  }
+}
+
+.lotteryArea {
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+
+  &.isZoom {
+    .title,
+    .numberList,
+    .backdropBox,
+    .drawBtn:disabled {
+      opacity: 0;
+    }
+  }
+
+  &.isShowing {
+    .title,
+    .numberList,
+    .hint,
+    .backdropBox,
+    .drawBtn:disabled {
+      opacity: 0;
+    }
+  }
+
+  &.isFinal {
+    .drawBtn {
+      display: none;
+    }
+
+    .resultTitle {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .backdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .stage {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+
+    &.isPointer {
+      cursor: pointer;
+    }
+  }
+
+  .title {
+    position: absolute;
+    top: 5vh;
+    left: 3vw;
+    margin: 0;
+    color: var(--title);
+    font-size: clamp(28px, 8vh, 110px);
+    line-height: 1.2;
+    -webkit-text-stroke: .01em var(--title);
+    text-shadow: 0 .06em 0 var(--titleEdge), 0 .14em .25em rgba(#000, .45);
+    pointer-events: none;
+    transition: opacity .4s;
+  }
+
+  .numberList {
+    position: absolute;
+    top: 50%;
+    right: 4vw;
+    display: grid;
+    gap: 2vh;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    transform: translateY(-50%);
+    pointer-events: none;
+    transition: opacity .4s;
+
+    @media (max-aspect-ratio: 1/1) {
+      top: 25vh;
+      right: auto;
+      left: 50%;
+      grid-auto-flow: column;
+      transform: translateX(-50%);
+    }
+
+    .numberItem {
+      display: grid;
+      place-items: center;
+      // 圓形號碼要固定寬高才會是正圓
+      width: min(12.5vh, 15vw);
+      height: min(12.5vh, 15vw);
+      border-radius: 50%;
+      background: var(--slot);
+      color: $inkColor;
+      font-family: 'Fredoka', 'Huninn', sans-serif;
+      font-weight: 700;
+      font-size: min(7vh, 8vw);
+      line-height: 1;
+
+      &.isDrawn {
+        background: radial-gradient(circle at 35% 30%, #ffb04d 0, $ballColor 55%, #e06a00 100%);
+        box-shadow: 0 .8vh 2vh rgba(#000, .4);
+        animation: numberPop .5s cubic-bezier(.3, 1.8, .5, 1);
+      }
+    }
+  }
+
+  .resultTitle {
+    position: absolute;
+    top: 13vh;
+    left: 0;
+    width: 100%;
+    margin: 0;
+    color: $lightColor;
+    font-size: clamp(36px, 13vh, 180px);
+    -webkit-text-stroke: .03em $lightColor;
+    line-height: 1.2;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(3vh);
+    pointer-events: none;
+    transition: opacity .6s, transform .6s;
+  }
+
+  .hint {
+    position: absolute;
+    bottom: 3.5vh;
+    left: 3vw;
+    margin: 0;
+    padding: .5em 1em;
+    border-radius: 2em;
+    background: $lightColor;
+    font-size: clamp(16px, 2.8vh, 38px);
+    line-height: 1.4;
+    pointer-events: none;
+    transition: opacity .4s;
+
+    @media (max-aspect-ratio: 1/1) {
+      bottom: 15vh;
+    }
+  }
+
+  .drawBtn {
+    position: absolute;
+    right: 3vw;
+    bottom: 3.5vh;
+    padding: .3em 1.4em .4em;
+    border: 0;
+    border-radius: 2em;
+    background: var(--btn);
+    box-shadow: 0 .14em 0 var(--btnEdge), 0 .4em .8em rgba(#000, .35);
+    color: var(--btnInk);
+    font-size: clamp(22px, 4.6vh, 56px);
+    line-height: 1.2;
+    letter-spacing: .1em;
+    transition: opacity .4s, transform .1s, box-shadow .1s, filter .2s;
+
+    &:hover:enabled {
+      filter: brightness(1.1);
+    }
+
+    &:active:enabled {
+      box-shadow: 0 .04em 0 var(--btnEdge), 0 .2em .4em rgba(#000, .35);
+      transform: translateY(.1em);
+    }
+
+    &:where(:disabled) {
+      opacity: .45;
+      cursor: default;
+    }
+
+    &:focus-visible {
+      outline: 3px solid $yellowColor;
+      outline-offset: 4px;
+    }
+  }
+
+  .backdropBox {
+    position: absolute;
+    top: 22vh;
+    left: 3vw;
+    display: grid;
+    gap: 8px;
+    transition: opacity .4s;
+
+    @media (max-aspect-ratio: 1/1) {
+      top: 15vh;
+      grid-template-columns: repeat(3, auto);
+    }
+
+    a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px 6px 8px;
+      border-radius: 24px;
+      background: rgba($lightColor, .75);
+      color: $inkColor;
+      font-size: 15px;
+      line-height: 1.4;
+      text-decoration: none;
+      white-space: nowrap;
+
+      &::before {
+        content: '';
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        background: var(--dot);
+      }
+
+      &:hover {
+        background: $lightColor;
+      }
+
+      &[aria-current] {
+        background: $lightColor;
+        box-shadow: 0 0 0 3px $inkColor;
+      }
+
+      &:focus-visible {
+        outline: 3px solid $yellowColor;
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  .toolBox {
+    position: absolute;
+    top: 2.5vh;
+    right: 2vw;
+    display: flex;
+    gap: 8px;
+
+    @media (max-aspect-ratio: 1/1) {
+      top: auto;
+      right: auto;
+      bottom: 3.5vh;
+      left: 3vw;
+    }
+
+    button {
+      padding: 10px 14px;
+      border: 0;
+      border-radius: 24px;
+      background: rgba($lightColor, .6);
+      color: $inkColor;
+      font-size: 15px;
+      line-height: 1.5;
+
+      &:hover {
+        background: $lightColor;
+      }
+
+      &:focus-visible {
+        outline: 3px solid $inkColor;
+      }
+    }
+  }
+
+  .resetBox {
+    width: min(420px, 90vw);
+    padding: 28px;
+    border: 0;
+    border-radius: 28px;
+    background: $lightColor;
+    color: $inkColor;
+
+    &::backdrop {
+      background: rgba(#000, .6);
+    }
+
+    h2 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      line-height: 1.4;
+    }
+
+    p {
+      margin: 0 0 24px;
+      font-size: 17px;
+      line-height: 1.6;
+    }
+
+    .btnBox {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+
+      button {
+        padding: 11px 20px;
+        border: 0;
+        border-radius: 24px;
+        background: #f1e7e6;
+        color: $inkColor;
+        font-size: 16px;
+        line-height: 1.4;
+
+        &.confirm {
+          background: $mainColor;
+          color: #fff;
+        }
+
+        &:focus-visible {
+          outline: 3px solid $inkColor;
+          outline-offset: 2px;
+        }
+      }
+    }
+  }
+}
